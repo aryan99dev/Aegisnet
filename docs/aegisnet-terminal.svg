@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-label="Aegisnet terminal boot sequence">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1" />
+    </pattern>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#6366f1" />
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0" />
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0.08" />
+    </linearGradient>
+    <clipPath id="window"><rect x="60" y="96" width="880" height="308" rx="10" /></clipPath>
+  </defs>
+
+  <rect width="1000" height="460" fill="#0a0a0b" />
+  <rect width="1000" height="460" fill="url(#grid)" />
+
+  <!-- wordmark -->
+  <text x="60" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#f4f4f5" letter-spacing="-0.5">Aegisnet</text>
+  <text x="196" y="53" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#71717a">network defense console</text>
+
+  <!-- live pill -->
+  <g>
+    <rect x="848" y="34" width="92" height="26" rx="13" fill="#121214" stroke="#26262b" />
+    <circle cx="866" cy="47" r="3.5" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+    <text x="878" y="51" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#a1a1aa">live</text>
+  </g>
+
+  <!-- terminal window -->
+  <rect x="60" y="96" width="880" height="308" rx="10" fill="#0d0d0f" stroke="#26262b" />
+  <rect x="60" y="96" width="880" height="34" rx="10" fill="#121214" />
+  <rect x="60" y="120" width="880" height="10" fill="#121214" />
+  <circle cx="82" cy="113" r="4" fill="#3f3f46" />
+  <circle cx="98" cy="113" r="4" fill="#3f3f46" />
+  <circle cx="114" cy="113" r="4" fill="#3f3f46" />
+  <text x="140" y="117" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#52525b">aegisnet — zsh</text>
+
+  <!-- progress bar -->
+  <rect x="60" y="130" width="880" height="1" fill="#26262b" />
+  <rect x="60" y="130" height="1" fill="url(#accent)" width="0">
+    <animate attributeName="width" values="0;880;0" dur="6s" repeatCount="indefinite" />
+  </rect>
+
+  <g clip-path="url(#window)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <!-- scanline -->
+    <rect x="60" y="96" width="880" height="90" fill="url(#scan)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 300; 0 0" dur="9s" repeatCount="indefinite" />
+    </rect>
+
+    <text x="88" y="176" fill="#f4f4f5" opacity="0">
+      <tspan fill="#6366f1">$</tspan> aegisnet boot --secure
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="0.4s" fill="freeze" />
+    </text>
+
+    <text x="88" y="206" fill="#a1a1aa" opacity="0">
+      <tspan fill="#34d399">[ok]</tspan> session engine <tspan fill="#3f3f46">............</tspan> JWT / HS256
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.2s" fill="freeze" />
+    </text>
+
+    <text x="88" y="236" fill="#a1a1aa" opacity="0">
+      <tspan fill="#34d399">[ok]</tspan> password hashing <tspan fill="#3f3f46">........</tspan> bcrypt cost 12
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="2s" fill="freeze" />
+    </text>
+
+    <text x="88" y="266" fill="#a1a1aa" opacity="0">
+      <tspan fill="#34d399">[ok]</tspan> second factor <tspan fill="#3f3f46">..........</tspan> TOTP ready
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="2.8s" fill="freeze" />
+    </text>
+
+    <text x="88" y="296" fill="#a1a1aa" opacity="0">
+      <tspan fill="#34d399">[ok]</tspan> event store <tspan fill="#3f3f46">...........</tspan> .data/console.json
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="3.6s" fill="freeze" />
+    </text>
+
+    <text x="88" y="326" fill="#fbbf24" opacity="0">
+      <tspan fill="#f87171">[alert]</tspan> failed sign-in raised alert <tspan fill="#3f3f46">·</tspan> email dispatched
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="4.4s" fill="freeze" />
+    </text>
+
+    <text x="88" y="364" fill="#f4f4f5" opacity="0">
+      <tspan fill="#6366f1">$</tspan> tail -f .data/console.json
+      <animate attributeName="opacity" values="0;1" dur="0.35s" begin="5.2s" fill="freeze" />
+    </text>
+
+    <rect x="360" y="351" width="9" height="16" fill="#6366f1">
+      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- corner ticks -->
+  <path d="M36 60 V36 H60" fill="none" stroke="#26262b" stroke-width="1" />
+  <path d="M940 404 V428 H916" fill="none" stroke="#26262b" stroke-width="1" />
+</svg>
